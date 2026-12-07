@@ -1,11 +1,94 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import bt21 from '../data/bt21.json';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const episodes = (
+	(bt21 as unknown as { episodes?: unknown[] })?.episodes ?? []
+)
+	.filter((e: any) => e && typeof (e as any).slug === 'string')
+	.sort(
+		(a: any, b: any) => ((a as any)?.numero ?? 0) - ((b as any)?.numero ?? 0),
+	);
+
+const characters = ((bt21 as unknown as { characters?: unknown[] })?.characters) ?? [];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="BT21 · Universo">
+	<section class="relative overflow-hidden">
+		<div
+			class="pointer-events-none absolute inset-0 bg-[#090814]"
+			aria-hidden="true"
+		></div>
+		<div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+			<img
+				src="/images/hero-bt21.jpg"
+				alt="Fondo oficial de BT21"
+				class="h-full w-full object-cover object-center"
+				loading="eager"
+			/>
+		</div>
+		<div class="absolute inset-0 bg-gradient-to-b from-black/85 via-black/70 to-black/60" aria-hidden="true"></div>
+		<div class="relative mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
+			<span
+				class="inline-flex items-center rounded-full border border-neon-cyan/40 bg-neon-cyan/10 px-4 py-1.5 font-display text-xs font-bold tracking-[0.2em] text-neon-cyan"
+			>
+				BT21 · Universo
+			</span>
+			<h1 class="max-w-3xl font-display text-4xl font-bold tracking-wide text-ink sm:text-6xl">
+				El Universo BT21
+			</h1>
+			<p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+				Del planeta BT a los rincones más inesperados de la Tierra: ocho almas únicas creadas por BTS y LINE FRIENDS unen su talento, amistad y locura para conquistar el cosmos como los próximos UNIVERSTAR.
+			</p>
+			<div class="flex flex-wrap gap-4">
+				<a
+					href="/episodios"
+					class="inline-flex items-center rounded-lg bg-gradient-to-r from-neon-fuchsia to-neon-violet px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
+				>
+					Explorar capítulos
+				</a>
+				<a
+					href="/personajes"
+					class="inline-flex items-center rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-neon-cyan/50"
+				>
+					Conocer personajes
+				</a>
+				<a
+					href="/lore"
+					class="inline-flex items-center rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-neon-fuchsia/50"
+				>
+					El Universo
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+		<div class="mb-8 flex items-end justify-between gap-4">
+			<div>
+				<p class="font-display text-xs tracking-[0.25em] text-neon-fuchsia uppercase">
+					BT21 Historia Original
+				</p>
+				<h2 class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+					Todos los capítulos
+				</h2>
+			</div>
+			<a href="/episodios" class="text-sm font-medium text-neon-cyan transition-colors hover:text-ink">
+				Ver todos →
+			</a>
+		</div>
+
+		{episodes.length > 0 ? (
+			<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{episodes.map((episode: any) => (
+					<EpisodeCard episode={episode} characters={characters} />
+				))}
+			</div>
+		) : (
+			<div class="rounded-2xl border border-dashed border-white/10 p-12 text-center text-muted">
+				Aún no hay capítulos disponibles. ¡Vuelve pronto!
+			</div>
+		)}
+	</section>
+</BaseLayout>

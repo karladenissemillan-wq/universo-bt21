@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import bt21 from '../../data/bt21.json';
+
+export async function getStaticPaths() {
+	const characters = ((bt21 as unknown as { characters?: unknown[] })?.characters ?? []).filter(
+		(c: any) => c && typeof (c as any).slug === 'string',
+	);
+
+	return characters.map((character: any) => ({
+		params: { slug: character.slug },
+		props: { character },
+	}));
+}
+
+const { character } = Astro.props;
+const characters = ((bt21 as unknown as { characters?: unknown[] })?.characters) ?? [];
+
+const episodes = ((bt21 as unknown as { episodes?: unknown[] })?.episodes ?? []).filter(
+	(e: any) => e && character?.slug && Array.isArray(e.personajes) && e.personajes.includes(character.slug),
+);
+
+const slug = character?.slug?.trim() ?? '';
+const nombre = character?.nombre?.trim() ?? slug ?? 'Personaje';
+const rol = character?.rol?.trim() ?? '';
+const descripcion = character?.descripcion?.trim() ?? '';
+const imagen = character?.imagen?.trim() ?? '';
+const especie = character?.especie?.trim() ?? '';
+const creadoPor = character?.creadoPor?.trim() ?? '';
+const enlaces = character?.enlaces ?? {};
+const youtube = enlaces?.youtube ?? (bt21 as any)?.official?.youtube ?? '';
+const tiktok = enlaces?.tiktok ?? (bt21 as any)?.official?.tiktok ?? '';
+const instagram = enlaces?.instagram ?? (bt21 as any)?.official?.instagram ?? '';
+---
+
+<BaseLayout title={`BT21 · ${nombre}`}>
+	<section class="mx-auto w-full max-w-6xl px-4 pt-14 pb-24 sm:px-6">
+		<a
+			href="/personajes"
+			class="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+		>
+			<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M15.5 18l-7.5-7.5 7.5-7.5" />
+			</svg>
+			Todos los personajes
+		</a>
+
+		<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+			<div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+				{imagen ? (
+					<img src={imagen} alt={`Personaje ${nombre}`} class="h-full w-full object-cover" />
+				) : (
+					<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-neon-violet/20 via-neon-fuchsia/10 to-neon-cyan/10">
+						<span class="font-display text-4xl font-bold tracking-widest text-white/20">{nombre.charAt(0)}</span>
+					</div>
+				)}
+				<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+			</div>
+
+			<div class="flex flex-col gap-5">
+				{rol ? (
+					<span
+						class="inline-flex items-center self-start rounded-md border border-neon-cyan/40 bg-neon-cyan/10 px-2.5 py-1 font-display text-[11px] font-bold tracking-[0.18em] text-neon-cyan"
+					>
+						{rol}
+					</span>
+				) : null}
+				<h1 class="font-display text-3xl font-bold text-ink sm:text-4xl">{nombre}</h1>
+				<p class="text-base leading-relaxed text-muted">{descripcion || 'Descripción próximamente.'}</p>
+			{especie ? <p class="text-sm text-muted">Especie: {especie}</p> : null}
+			{creadoPor ? <p class="text-sm text-muted">Creado por: {creadoPor}</p> : null}
+				<div class="flex flex-wrap gap-3">
+					{youtube ? (
+						<a
+							href={youtube}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center rounded-lg border border-neon-fuchsia/50 bg-neon-fuchsia/10 px-4 py-2 text-sm font-semibold text-neon-fuchsia transition-colors hover:bg-neon-fuchsia/20"
+						>
+							YouTube
+						</a>
+					) : null}
+					{tiktok ? (
+						<a
+							href={tiktok}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center rounded-lg border border-neon-cyan/50 bg-neon-cyan/10 px-4 py-2 text-sm font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/20"
+						>
+							TikTok
+						</a>
+					) : null}
+					{instagram ? (
+						<a
+							href={instagram}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center rounded-lg border border-neon-violet/50 bg-neon-violet/10 px-4 py-2 text-sm font-semibold text-neon-violet transition-colors hover:bg-neon-violet/20"
+						>
+							Instagram
+						</a>
+					) : null}
+				</div>
+			</div>
+		</div>
+
+		<div class="mt-12">
+			<h2 class="font-display text-xl font-semibold text-ink sm:text-2xl">Capítulos relacionados</h2>
+			{episodes.length > 0 ? (
+				<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+					{episodes.map((e: any) => (
+						<EpisodeCard episode={e} characters={characters} />
+					))}
+				</div>
+			) : (
+				<div class="mt-8 rounded-2xl border border-dashed border-white/10 p-12 text-center text-muted">
+					Este personaje no tiene capítulos registrados.
+				</div>
+			)}
+		</div>
+	</section>
+</BaseLayout>

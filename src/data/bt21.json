@@ -1,0 +1,225 @@
+{
+	"official": {
+		"site": "https://www.bt21.com",
+		"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+		"tiktok": "https://www.tiktok.com/@bt21_official",
+		"instagram": "https://www.instagram.com/bt21_official",
+		"twitter": "https://twitter.com/BT21_",
+		"facebook": "https://www.facebook.com/BT21.Official"
+	},
+	"characters": [
+		{
+			"slug": "koya",
+			"nombre": "Koya",
+			"rol": "Dormilón",
+			"especie": "Koala",
+			"creadoPor": "RM",
+			"descripcion": "Koya es un koala brillante, sensible y muy dormilón creado por RM, con orejas desmontables que se caen cuando se asusta o se sorprende.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/koya.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "rj",
+			"nombre": "RJ",
+			"rol": "Cariñosa, amante de la comida",
+			"especie": "Alpaca",
+			"creadoPor": "Jin",
+			"descripcion": "A RJ le encanta cocinar. A RJ le encanta comer. Normalmente es en ese orden. Su abrigo de pelo esponjoso y su alma compasiva hacen que todos se sientan como en casa.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/rj.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "shooky",
+			"nombre": "Shooky",
+			"rol": "Pícaro en miniatura",
+			"especie": "Galleta pequeña",
+			"creadoPor": "Suga",
+			"descripcion": "Shooky adora las bromas, especialmente las que le lanzan a sus amigos. Lo que más le molesta es la leche.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/shooky.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "mang",
+			"nombre": "Mang",
+			"rol": "Máquina de baile expresiva",
+			"especie": "Ardilla",
+			"creadoPor": "j-hope",
+			"descripcion": "Siempre lleva una máscara misteriosa; solo se puede ver la dulce sonrisa de Mang sin ella.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/mang_new1.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "chimmy",
+			"nombre": "Chimmy",
+			"rol": "De corazón",
+			"especie": "Perrito / Cachorro",
+			"creadoPor": "Jimin",
+			"descripcion": "CHIMMY siempre usa la icónica sudadera amarilla y se centra en lo que capte su atención.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/chimmy.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "tata",
+			"nombre": "Tata",
+			"rol": "Príncipe del Planeta BT",
+			"especie": "Príncipe extraterrestre del Planeta BT",
+			"creadoPor": "V",
+			"descripcion": "TATA es un príncipe de la corona en el Planeta BT. Posee poderes sobrenaturales y un cuerpo hiperelástico que se estira mucho.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/tata.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "cooky",
+			"nombre": "Cooky",
+			"rol": "Fuerte y bondadoso",
+			"especie": "Conejo",
+			"creadoPor": "Jungkook",
+			"descripcion": "No dejes que la apariencia enérgica de COOKY te engañe. Siempre tiene mucho corazón y mucha energía; COOKY es alguien en quien siempre puedes confiar.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/cooky.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		},
+		{
+			"slug": "van",
+			"nombre": "Van",
+			"rol": "Robot guardián espacial",
+			"especie": "Robot guardián espacial",
+			"creadoPor": "Tata",
+			"descripcion": "El robot VAN, consciente y sabelotodo, parece conocerse en todo el galaxia. Actúa como protector de BT21, 24/7.",
+			"imagen": "https://cdn-bt21.line-scdn.net/img/character/bt21/van.gif",
+			"enlaces": {
+				"youtube": "https://www.youtube.com/channel/UCINr5W7cwW06ADtsszAToAw",
+				"tiktok": "https://www.tiktok.com/@bt21_official",
+				"instagram": "https://www.instagram.com/bt21_official"
+			}
+		}
+	],
+	"episodes": [
+		{
+			"slug": "ep-01",
+			"titulo": "A Starless Night",
+			"numero": 1,
+			"sinopsis": "Una noche sin estrellas da inicio a la aventura interestelar que une a Koya y RJ.",
+			"personajes": ["koya", "rj"],
+			"duracion": "2:46",
+			"fecha": "2025-05-27",
+			"urlYouTube": "https://www.youtube.com/watch?v=Ew6QCGzzkrg",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_Prologue_thumbnail_Horizontal.png"
+		},
+		{
+			"slug": "ep-02",
+			"titulo": "Witch's Soup",
+			"numero": 2,
+			"sinopsis": "Una sopa de bruja pone a prueba el ingenio y el corazón de RJ.",
+			"personajes": ["rj"],
+			"duracion": "5:22",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=zqtlAfeDRyw",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_RJ_thumbnail_Horizontal.png"
+		},
+		{
+			"slug": "ep-03",
+			"titulo": "Dreamwood",
+			"numero": 3,
+			"sinopsis": "Un bosque de ensueño conduce a Koya a descubrir su destino.",
+			"personajes": ["koya"],
+			"duracion": "4:01",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=NZnai3ZzOrs",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_KOYA_thumbnail_Horizontal.jpg"
+		},
+		{
+			"slug": "ep-04",
+			"titulo": "Finding Mini",
+			"numero": 4,
+			"sinopsis": "La búsqueda de un pequeño compañero une a los UNIBESTAR en una gran aventura.",
+			"personajes": ["koya", "rj", "shooky", "mang", "chimmy", "cooky", "tata", "van"],
+			"duracion": "5:22",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=yJAR1MRMPJA",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_EP04_thumbnail_Horizontal.png"
+		},
+		{
+			"slug": "ep-05",
+			"titulo": "Double Trouble",
+			"numero": 5,
+			"sinopsis": "Un doble juego de destinos pone a prueba la amistad de los UNIBESTAR.",
+			"personajes": ["koya", "rj", "shooky", "mang", "chimmy", "cooky", "tata", "van"],
+			"duracion": "5:37",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=OT6vJotOlZM",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_EP05_thumbnail_Horizontal.jpg"
+		},
+		{
+			"slug": "ep-06",
+			"titulo": "Fading Signal",
+			"numero": 6,
+			"sinopsis": "Una señal en fade marca el rumbo de la misión de Tata y Van.",
+			"personajes": ["tata", "van"],
+			"duracion": "4:48",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=Sq0Z1pDvhE0",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_EP06_thumbnail_Horizontal.png"
+		},
+		{
+			"slug": "ep-07",
+			"titulo": "A Tiny Expedition",
+			"numero": 7,
+			"sinopsis": "Una expedición diminuta revela los secretos del Planeta BT.",
+			"personajes": ["tata", "van"],
+			"duracion": "5:28",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=O8jkb5fr4So",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_EP07_thumbnail_Horizontal.png"
+		},
+		{
+			"slug": "ep-08",
+			"titulo": "Your Childhood",
+			"numero": 8,
+			"sinopsis": "¡CHIMMY se estrella en el Planeta BT?! ¿De quién es esa cara conocida..? Consejo: ¡prepárate las servilletas!",
+			"personajes": ["chimmy", "tata", "van"],
+			"duracion": "3:58",
+			"fecha": "",
+			"urlYouTube": "https://www.youtube.com/watch?v=hn0tBlyyMuk",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_EP08_thumbnail_Horizontal.png"
+		},
+		{
+			"slug": "ep-09",
+			"titulo": "The Journey",
+			"numero": 9,
+			"sinopsis": "El viaje une a los ocho personajes en una gran odisea interestelar.",
+			"personajes": ["koya", "rj", "shooky", "mang", "chimmy", "cooky", "tata", "van"],
+			"duracion": "4:27",
+			"fecha": "2025-06-22",
+			"urlYouTube": "https://www.youtube.com/watch?v=VpJ1TSk0BcE",
+			"miniatura": "https://cdn-bt21.line-scdn.net/content/202506/TheJourney_EP09_thumbnail_Horizontal.png"
+		}
+	]
+}

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CharacterCard from '../components/CharacterCard.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import bt21 from '../data/bt21.json';
+
+const episodes = (
+	(bt21 as unknown as { episodes?: unknown[] })?.episodes ?? []
+)
+	.filter((e: any) => e && typeof (e as any).slug === 'string')
+	.sort(
+		(a: any, b: any) => ((a as any)?.numero ?? 0) - ((b as any)?.numero ?? 0),
+	);
+
+const characters = ((bt21 as unknown as { characters?: unknown[] })?.characters) ?? [];
+const official = (bt21 as any)?.official ?? {};
+---
+
+<BaseLayout title="BT21 · Lore">
+	<section class="relative overflow-hidden">
+		<div
+			class="pointer-events-none absolute inset-0 bg-gradient-to-b from-neon-violet/10 via-transparent to-neon-fuchsia/10"
+		></div>
+		<div class="relative mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
+			<span
+				class="inline-flex items-center rounded-full border border-neon-cyan/40 bg-neon-cyan/10 px-4 py-1.5 font-display text-xs font-bold tracking-[0.2em] text-neon-cyan"
+			>
+				BT21 · Lore
+			</span>
+			<h1 class="max-w-3xl font-display text-4xl font-bold tracking-wide text-ink sm:text-6xl">
+				El Universo BT21
+			</h1>
+			<p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+				BT21 es la primera propuesta de LINE FRIENDS CREATORS, un universo creado en colaboración
+				entre LINE FRIENDS y BTS. Desde el planeta BT, la princesa TATA y el robot VAN lanzan una
+				misión interestelar que termina en la Tierra con seis compañeros que se convierten en los
+				UNIVERSTAR: Koya, RJ, Shooky, Mang, Chimmy, Tata, Cooky y Van.
+			</p>
+			<div class="flex flex-wrap gap-4">
+				<a
+					href="/episodios"
+					class="inline-flex items-center rounded-lg bg-gradient-to-r from-neon-fuchsia to-neon-violet px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
+				>
+					Explorar capítulos
+				</a>
+				<a
+					href="/personajes"
+					class="inline-flex items-center rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-neon-cyan/50"
+				>
+					Conocer personajes
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+		<div class="mb-8 flex items-end justify-between gap-4">
+			<div>
+				<p class="font-display text-xs tracking-[0.25em] text-neon-fuchsia uppercase">BT21 Historia Original</p>
+				<h2 class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Capítulos destacados</h2>
+			</div>
+			<a href="/episodios" class="text-sm font-medium text-neon-cyan transition-colors hover:text-ink">
+				Ver todos →
+			</a>
+		</div>
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{episodes.slice(0, 3).map((episode: any) => (
+				<EpisodeCard episode={episode} characters={characters} />
+			))}
+		</div>
+	</section>
+
+	<section class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+		<div class="mb-8 flex items-end justify-between gap-4">
+			<div>
+				<p class="font-display text-xs tracking-[0.25em] text-neon-cyan uppercase">BT21 Universo</p>
+				<h2 class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Personajes</h2>
+			</div>
+			<a href="/personajes" class="text-sm font-medium text-neon-cyan transition-colors hover:text-ink">
+				Directorio completo →
+			</a>
+		</div>
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{characters.slice(0, 8).map((c: any) => (
+				<CharacterCard character={c} />
+			))}
+		</div>
+	</section>
+
+	<section class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+		<h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">Fuente oficial</h2>
+		<p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+			Consulta la información oficial del universo BT21 en su web y sus redes sociales.
+		</p>
+		<div class="mt-6 flex flex-wrap gap-3">
+			<a
+				href={official?.site ?? 'https://www.bt21.com'}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-neon-fuchsia/50"
+			>
+				Web oficial
+			</a>
+			<a
+				href={official?.youtube ?? '#'}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-neon-fuchsia/50"
+			>
+				YouTube
+			</a>
+			<a
+				href={official?.tiktok ?? '#'}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-neon-fuchsia/50"
+			>
+				TikTok
+			</a>
+			<a
+				href={official?.instagram ?? '#'}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-neon-fuchsia/50"
+			>
+				Instagram
+			</a>
+		</div>
+	</section>
+</BaseLayout>

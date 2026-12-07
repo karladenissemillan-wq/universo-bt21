@@ -1,0 +1,54 @@
+---
+interface Props {
+	character: {
+		slug?: string;
+		nombre?: string;
+		rol?: string;
+		descripcion?: string;
+		imagen?: string;
+		enlaces?: Record<string, string>;
+		especie?: string;
+		creadoPor?: string;
+	};
+}
+
+const { character } = Astro.props;
+
+const slug = character?.slug?.trim() ?? '';
+const nombre = character?.nombre?.trim() ?? slug ?? 'Personaje';
+const rol = character?.rol?.trim() ?? '';
+const descripcion = character?.descripcion?.trim() ?? '';
+const imagen = character?.imagen?.trim() ?? '';
+const href = slug ? `/personajes/${slug}` : '/personajes';
+const especie = character?.especie?.trim() ?? '';
+const creadoPor = character?.creadoPor?.trim() ?? '';
+---
+
+<a
+	href={href}
+	class="group relative block min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-neon-cyan/50 hover:shadow-[0_24px_60px_-24px_rgba(34,211,238,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:hover:border-white/10 motion-reduce:hover:shadow-none"
+>
+	<div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+		{imagen ? (
+			<img
+				src={imagen}
+				alt={`Personaje ${nombre}`}
+				class="h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-110 group-hover:brightness-110"
+				loading="lazy"
+			/>
+		) : (
+			<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-neon-violet/20 via-neon-fuchsia/10 to-neon-cyan/10">
+				<span class="font-display text-4xl font-bold tracking-widest text-white/20">{nombre.charAt(0)}</span>
+			</div>
+		)}
+		<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+	</div>
+
+	<div class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+		<h3 class="font-display text-lg font-semibold text-ink sm:text-xl">{nombre}</h3>
+		{rol ? <p class="text-xs font-bold tracking-[0.18em] text-neon-cyan uppercase">{rol}</p> : null}
+		{especie ? <p class="text-xs font-medium tracking-wide text-muted uppercase">Especie: {especie}</p> : null}
+		{creadoPor ? <p class="text-xs font-medium tracking-wide text-muted uppercase">Creado por: {creadoPor}</p> : null}
+		<p class="line-clamp-3 text-sm leading-relaxed text-muted">{descripcion || 'Descripción próximamente.'}</p>
+	</div>
+</a>
