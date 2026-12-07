@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import bt21 from '../../data/bt21.json';
+
+const episodes = (
+	(bt21 as unknown as { episodes?: unknown[] })?.episodes ?? []
+)
+	.filter((e: any) => e && typeof (e as any).slug === 'string')
+	.sort(
+		(a: any, b: any) => ((a as any)?.numero ?? 0) - ((b as any)?.numero ?? 0),
+	);
+
+const characters = ((bt21 as unknown as { characters?: unknown[] })?.characters) ?? [];
+
+const characterFilters = characters
+	.map((c: any) => ({ slug: c?.slug, nombre: c?.nombre }))
+	.filter((c: any) => c && c.slug);
+---
+
+<BaseLayout title="BT21 · Capítulos">
+	<section class="mx-auto w-full max-w-6xl px-4 pt-16 pb-24 sm:px-6">
+		<div class="mb-10">
+			<p class="font-display text-xs tracking-[0.25em] text-neon-fuchsia uppercase">
+				BT21 Historia Original
+			</p>
+			<h1 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">Capítulos</h1>
+			<p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+				Todos los episodios oficiales de la serie animada del universo BT21, con su miniatura,
+				personajes y enlace al vídeo.
+			</p>
+		</div>
+
+		<div class="mt-8 flex flex-wrap gap-2" id="episode-filters" role="group" aria-label="Filtrar capítulos por personaje">
+			<button
+				type="button"
+				class="episode-filter rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-ink/90 transition-colors hover:border-neon-fuchsia/50"
+				data-filter="all"
+			>
+				Todos
+			</button>
+			{characterFilters.map((c: any) => (
+				<button
+					type="button"
+					class="episode-filter rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-ink/90 transition-colors hover:border-neon-fuchsia/50"
+					data-filter={c.slug}
+				>
+					{c.nombre}
+				</button>
+			))}
+		</div>
+
+		<div id="episodes-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{episodes.map((episode: any) => (
+				<div class="episode-card" data-personajes={(episode.personajes ?? []).join(',')}>
+					<EpisodeCard episode={episode} characters={characters} />
+				</div>
+			))}
+		</div>
+
+		<div
+			id="episodes-empty"
+			class="mt-10 rounded-2xl border border-dashed border-white/10 p-12 text-center text-muted"
+			class:list={{ hidden: episodes.length > 0 }}
+		>
+			Aún no hay capítulos disponibles. ¡Vuelve pronto!
+		</div>
+	</section>
+
+	<script is:inline>
+		const filters = document.querySelectorAll('[data-filter]');
+		const grid = document.getElementById('episodes-grid');
+		const empty = document.getElementById('episodes-empty');
+
+		filters.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				filters.forEach((b) => {
+					b.classList.remove('bg-neon-fuchsia/20', 'text-neon-fuchsia', 'border-neon-fuchsia/50');
+					b.classList.add('bg-white/5', 'text-ink/90', 'border-white/10');
+				});
+				btn.classList.add('bg-neon-fuchsia/20', 'text-neon-fuchsia', 'border-neon-fuchsia/50');
+				const filter = btn.getAttribute('data-filter');
+				let visible = 0;
+				if (grid) {
+					grid.querySelectorAll('.episode-card').forEach((card) => {
+						const slugs = (card.getAttribute('data-personajes') || '')
+							.split(',')
+							.map((s) => s.trim())
+							.filter(Boolean);
+						const match = filter === 'all' || slugs.includes(filter);
+						card.classList.toggle('hidden', !match);
+						if (!match) return;
+						visible += 1;
+					});
+				}
+				if (empty) {
+					empty.classList.toggle('hidden', visible > 0);
+				}
+			});
+		});
+	</script>
+</BaseLayout>
